@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 1
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -31,527 +31,793 @@ ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 1
    1:Core/Src/main.c **** #include "init.h"
    2:Core/Src/main.c **** 
    3:Core/Src/main.c **** #define LED1_SET    BS_B0           // Uses GPIO_A
-   4:Core/Src/main.c **** #define LED2_SET    BS_B1           // Uses GPIO_C
-   5:Core/Src/main.c **** #define LED3_SET    BS_B2           // Uses GPIO_C
-   6:Core/Src/main.c **** #define LED4_SET    BS_B3           // Uses GPIO_F
-   7:Core/Src/main.c **** #define LED5_SET    BS_B4           // Uses GPIO_F
-   8:Core/Src/main.c **** #define LED6_SET    BS_B5          // Uses GPIO_F
+   4:Core/Src/main.c **** #define LED2_SET    BS_B1           // Uses GPIO_A
+   5:Core/Src/main.c **** #define LED3_SET    BS_B2           // Uses GPIO_A
+   6:Core/Src/main.c **** #define LED4_SET    BS_B3           // Uses GPIO_A
+   7:Core/Src/main.c **** #define LED5_SET    BS_B4           // Uses GPIO_A
+   8:Core/Src/main.c **** #define LED6_SET    BS_B5           // Uses GPIO_A
    9:Core/Src/main.c **** 
   10:Core/Src/main.c **** #define BUT1        IDR_B0      // Включает светодиоды поочередно
   11:Core/Src/main.c **** #define BUT2        IDR_B1      // Выключает светодиоды в обратном по
-  12:Core/Src/main.c **** #define BUT3        IDR_B2     // Меняет местами функционал кнопок 1 �
+  12:Core/Src/main.c **** #define BUT3        IDR_B2      // Меняет местами функционал кнопок 1 
   13:Core/Src/main.c **** 
-  14:Core/Src/main.c **** int main(void){
-  29              		.loc 1 14 15 view -0
+  14:Core/Src/main.c **** #define HOLD_TOGGLE 120000
+  15:Core/Src/main.c **** #define BLINK_MASK  0x00000C000UL
+  16:Core/Src/main.c **** #define UINT32_SIZE 4294967295
+  17:Core/Src/main.c **** 
+  18:Core/Src/main.c **** int main(void){
+  29              		.loc 1 18 15 view -0
   30              		.cfi_startproc
   31              		@ args = 0, pretend = 0, frame = 0
   32              		@ frame_needed = 0, uses_anonymous_args = 0
-  33 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  33 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
   34              	.LCFI0:
-  35              		.cfi_def_cfa_offset 24
-  36              		.cfi_offset 3, -24
-  37              		.cfi_offset 4, -20
-  38              		.cfi_offset 5, -16
-  39              		.cfi_offset 6, -12
-  40              		.cfi_offset 7, -8
-  41              		.cfi_offset 14, -4
-  15:Core/Src/main.c ****     GPIO_init();
-  42              		.loc 1 15 5 view .LVU1
-  43 0002 FFF7FEFF 		bl	GPIO_init
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 2
+  35              		.cfi_def_cfa_offset 32
+  36              		.cfi_offset 3, -32
+  37              		.cfi_offset 4, -28
+  38              		.cfi_offset 5, -24
+  39              		.cfi_offset 6, -20
+  40              		.cfi_offset 7, -16
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 2
 
 
-  44              	.LVL0:
-  16:Core/Src/main.c **** 
-  17:Core/Src/main.c ****     uint8_t light_amount=0;     // Количество включенных диодов
-  45              		.loc 1 17 5 view .LVU2
-  18:Core/Src/main.c ****     uint8_t is_reverse=0;       // Инвертированы ли функции кнопок 1 и
-  46              		.loc 1 18 5 view .LVU3
-  19:Core/Src/main.c **** 
-  20:Core/Src/main.c ****     uint8_t BUT1_triggered=0;
-  47              		.loc 1 20 5 view .LVU4
-  21:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
-  48              		.loc 1 21 5 view .LVU5
-  22:Core/Src/main.c ****     uint8_t BUT3_triggered=0;
-  49              		.loc 1 22 5 view .LVU6
-  50              		.loc 1 22 13 is_stmt 0 view .LVU7
-  51 0006 0020     		movs	r0, #0
-  21:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
-  52              		.loc 1 21 13 view .LVU8
-  53 0008 0646     		mov	r6, r0
-  20:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
-  54              		.loc 1 20 13 view .LVU9
-  55 000a 0546     		mov	r5, r0
-  18:Core/Src/main.c **** 
-  56              		.loc 1 18 13 view .LVU10
-  57 000c 0446     		mov	r4, r0
-  17:Core/Src/main.c ****     uint8_t is_reverse=0;       // Инвертированы ли функции кнопок 1 и
-  58              		.loc 1 17 13 view .LVU11
-  59 000e 0246     		mov	r2, r0
-  60 0010 5FE0     		b	.L2
-  61              	.LVL1:
-  62              	.L3:
-  63              	.LBB2:
+  41              		.cfi_offset 8, -12
+  42              		.cfi_offset 9, -8
+  43              		.cfi_offset 14, -4
+  19:Core/Src/main.c ****     GPIO_init();
+  44              		.loc 1 19 5 view .LVU1
+  45 0004 FFF7FEFF 		bl	GPIO_init
+  46              	.LVL0:
+  20:Core/Src/main.c **** 
+  21:Core/Src/main.c ****     int8_t light_amount=0;      // Количество включенных диодов
+  47              		.loc 1 21 5 view .LVU2
+  22:Core/Src/main.c ****     uint8_t speed_mode=0;       // Скорость мигания диодов
+  48              		.loc 1 22 5 view .LVU3
+  23:Core/Src/main.c ****     uint32_t tick_counter=0;    
+  49              		.loc 1 23 5 view .LVU4
+  24:Core/Src/main.c **** 
+  25:Core/Src/main.c ****     uint32_t toggle_count_1=0;       
+  50              		.loc 1 25 5 view .LVU5
+  26:Core/Src/main.c ****     uint32_t toggle_count_2=0;       
+  51              		.loc 1 26 5 view .LVU6
+  27:Core/Src/main.c ****     uint32_t toggle_count_3=0;       
+  52              		.loc 1 27 5 view .LVU7
+  28:Core/Src/main.c **** 
+  29:Core/Src/main.c ****     uint8_t BUT1_triggered=0;
+  53              		.loc 1 29 5 view .LVU8
+  30:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
+  54              		.loc 1 30 5 view .LVU9
+  31:Core/Src/main.c ****     uint8_t BUT3_triggered=0;
+  55              		.loc 1 31 5 view .LVU10
+  56              		.loc 1 31 13 is_stmt 0 view .LVU11
+  57 0008 4FF0000E 		mov	lr, #0
+  30:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
+  58              		.loc 1 30 13 view .LVU12
+  59 000c F046     		mov	r8, lr
+  29:Core/Src/main.c ****     uint8_t BUT2_triggered=0;
+  60              		.loc 1 29 13 view .LVU13
+  61 000e F446     		mov	ip, lr
+  27:Core/Src/main.c **** 
+  62              		.loc 1 27 14 view .LVU14
+  63 0010 7646     		mov	r6, lr
+  26:Core/Src/main.c ****     uint32_t toggle_count_3=0;       
+  64              		.loc 1 26 14 view .LVU15
+  65 0012 7546     		mov	r5, lr
+  25:Core/Src/main.c ****     uint32_t toggle_count_2=0;       
+  66              		.loc 1 25 14 view .LVU16
+  67 0014 7446     		mov	r4, lr
   23:Core/Src/main.c **** 
-  24:Core/Src/main.c ****     while(1){
-  25:Core/Src/main.c ****         uint8_t light_up_mode=0;    // режим: включаем (1)/выключаем (2) ди
-  26:Core/Src/main.c **** 
-  27:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT3) && !BUT3_triggered){          //Проверка сигнал�
-  28:Core/Src/main.c ****             if(is_reverse) is_reverse=0;
-  29:Core/Src/main.c ****             else is_reverse=1;
-  30:Core/Src/main.c ****             BUT3_triggered=1;
-  31:Core/Src/main.c ****         }
-  32:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT3) && BUT3_triggered){
-  64              		.loc 1 32 14 is_stmt 1 view .LVU12
-  65              		.loc 1 32 16 is_stmt 0 view .LVU13
-  66 0012 01B9     		cbnz	r1, .L4
-  67              		.loc 1 32 44 discriminator 1 view .LVU14
-  68 0014 50B9     		cbnz	r0, .L19
-  69              	.LVL2:
-  70              	.L4:
-  33:Core/Src/main.c ****             BUT3_triggered=0;
-  34:Core/Src/main.c ****         }
-  35:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT1) && !BUT1_triggered){     //Проверка сигнала н�
-  71              		.loc 1 35 9 is_stmt 1 view .LVU15
-  72              		.loc 1 35 11 is_stmt 0 view .LVU16
-  73 0016 13F00101 		ands	r1, r3, #1
-  74 001a 09D0     		beq	.L5
-  75              		.loc 1 35 38 discriminator 1 view .LVU17
-  76 001c 45B9     		cbnz	r5, .L5
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 3
+  68              		.loc 1 23 14 view .LVU17
+  69 0016 7146     		mov	r1, lr
+  22:Core/Src/main.c ****     uint32_t tick_counter=0;    
+  70              		.loc 1 22 13 view .LVU18
+  71 0018 7746     		mov	r7, lr
+  21:Core/Src/main.c ****     uint8_t speed_mode=0;       // Скорость мигания диодов
+  72              		.loc 1 21 12 view .LVU19
+  73 001a 7246     		mov	r2, lr
+  74 001c 16E1     		b	.L2
+  75              	.LVL1:
+  76              	.L26:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 3
 
 
-  36:Core/Src/main.c ****             if(is_reverse) light_up_mode=2;
-  77              		.loc 1 36 13 is_stmt 1 view .LVU18
-  78              		.loc 1 36 15 is_stmt 0 view .LVU19
-  79 001e 64B1     		cbz	r4, .L20
-  37:Core/Src/main.c ****             else light_up_mode=1;
-  38:Core/Src/main.c ****             BUT1_triggered=1;
-  80              		.loc 1 38 27 view .LVU20
-  81 0020 2546     		mov	r5, r4
-  82              	.LVL3:
-  36:Core/Src/main.c ****             if(is_reverse) light_up_mode=2;
-  83              		.loc 1 36 41 discriminator 1 view .LVU21
-  84 0022 0221     		movs	r1, #2
-  85 0024 0DE0     		b	.L6
-  86              	.LVL4:
-  87              	.L18:
-  30:Core/Src/main.c ****         }
-  88              		.loc 1 30 27 view .LVU22
-  89 0026 0120     		movs	r0, #1
-  90              	.LVL5:
-  29:Core/Src/main.c ****             BUT3_triggered=1;
-  91              		.loc 1 29 28 view .LVU23
-  92 0028 0446     		mov	r4, r0
-  93              	.LVL6:
-  29:Core/Src/main.c ****             BUT3_triggered=1;
-  94              		.loc 1 29 28 view .LVU24
-  95 002a F4E7     		b	.L4
-  96              	.LVL7:
-  97              	.L19:
-  33:Core/Src/main.c ****         }
-  98              		.loc 1 33 27 view .LVU25
-  99 002c 0020     		movs	r0, #0
- 100              	.LVL8:
-  33:Core/Src/main.c ****         }
- 101              		.loc 1 33 27 view .LVU26
- 102 002e F2E7     		b	.L4
- 103              	.LVL9:
- 104              	.L5:
-  39:Core/Src/main.c ****         }
-  40:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT1) && BUT1_triggered){
- 105              		.loc 1 40 14 is_stmt 1 view .LVU27
- 106              		.loc 1 40 16 is_stmt 0 view .LVU28
- 107 0030 31B9     		cbnz	r1, .L21
- 108              		.loc 1 40 44 discriminator 1 view .LVU29
- 109 0032 35B1     		cbz	r5, .L6
-  25:Core/Src/main.c **** 
- 110              		.loc 1 25 17 view .LVU30
- 111 0034 0021     		movs	r1, #0
-  41:Core/Src/main.c ****             BUT1_triggered=0;
- 112              		.loc 1 41 27 view .LVU31
- 113 0036 0D46     		mov	r5, r1
- 114              	.LVL10:
- 115              		.loc 1 41 27 view .LVU32
- 116 0038 03E0     		b	.L6
- 117              	.LVL11:
- 118              	.L20:
-  37:Core/Src/main.c ****             BUT1_triggered=1;
- 119              		.loc 1 37 31 view .LVU33
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 4
-
-
- 120 003a 0121     		movs	r1, #1
-  38:Core/Src/main.c ****         }
- 121              		.loc 1 38 27 view .LVU34
- 122 003c 0D46     		mov	r5, r1
- 123              	.LVL12:
-  38:Core/Src/main.c ****         }
- 124              		.loc 1 38 27 view .LVU35
- 125 003e 00E0     		b	.L6
- 126              	.LVL13:
- 127              	.L21:
-  25:Core/Src/main.c **** 
- 128              		.loc 1 25 17 view .LVU36
- 129 0040 0021     		movs	r1, #0
- 130              	.LVL14:
- 131              	.L6:
+  77              	.LBB2:
+  32:Core/Src/main.c **** 
+  33:Core/Src/main.c ****     while(1){
+  34:Core/Src/main.c ****         uint8_t light_up_mode=0;    // режим: включаем (1)/выключаем (2) ди
+  35:Core/Src/main.c **** 
+  36:Core/Src/main.c ****         if (tick_counter<UINT32_SIZE) tick_counter++;
+  37:Core/Src/main.c ****         else tick_counter=0;
+  78              		.loc 1 37 26 view .LVU20
+  79 001e 0021     		movs	r1, #0
+  80              	.LVL2:
+  81              		.loc 1 37 26 view .LVU21
+  82 0020 19E1     		b	.L3
+  83              	.LVL3:
+  84              	.L27:
+  38:Core/Src/main.c **** 
+  39:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT3)){          //Проверка сигнала на GPIO_A IDR 7
+  40:Core/Src/main.c ****             if (!toggle_count_3) BUT3_triggered=1;
+  85              		.loc 1 40 48 discriminator 1 view .LVU22
+  86 0022 4FF0010E 		mov	lr, #1
+  87              	.LVL4:
+  88              	.L5:
+  41:Core/Src/main.c ****             if (toggle_count_3<HOLD_TOGGLE) toggle_count_3++;
+  89              		.loc 1 41 45 is_stmt 1 discriminator 1 view .LVU23
+  90              		.loc 1 41 59 is_stmt 0 discriminator 1 view .LVU24
+  91 0026 0136     		adds	r6, r6, #1
+  92              	.LVL5:
+  93              	.L6:
   42:Core/Src/main.c ****         }
-  43:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT2) && !BUT2_triggered){     //Проверка сигнала н�
- 132              		.loc 1 43 9 is_stmt 1 view .LVU37
- 133              		.loc 1 43 11 is_stmt 0 view .LVU38
- 134 0042 13F00203 		ands	r3, r3, #2
- 135 0046 04D0     		beq	.L7
- 136              		.loc 1 43 38 discriminator 1 view .LVU39
- 137 0048 1EB9     		cbnz	r6, .L7
-  44:Core/Src/main.c ****             if(is_reverse) light_up_mode=1;
- 138              		.loc 1 44 13 is_stmt 1 view .LVU40
- 139              		.loc 1 44 15 is_stmt 0 view .LVU41
- 140 004a 24B3     		cbz	r4, .L23
- 141              		.loc 1 44 41 discriminator 1 view .LVU42
- 142 004c 2146     		mov	r1, r4
- 143              	.LVL15:
-  45:Core/Src/main.c ****             else light_up_mode=2;
-  46:Core/Src/main.c ****             BUT2_triggered=1;
- 144              		.loc 1 46 27 view .LVU43
- 145 004e 2646     		mov	r6, r4
- 146              	.LVL16:
- 147              		.loc 1 46 27 view .LVU44
- 148 0050 01E0     		b	.L8
- 149              	.LVL17:
- 150              	.L7:
-  47:Core/Src/main.c ****         }
-  48:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT2) && BUT2_triggered){
- 151              		.loc 1 48 14 is_stmt 1 view .LVU45
- 152              		.loc 1 48 16 is_stmt 0 view .LVU46
- 153 0052 03B9     		cbnz	r3, .L8
- 154              		.loc 1 48 44 discriminator 1 view .LVU47
- 155 0054 16BB     		cbnz	r6, .L24
- 156              	.LVL18:
- 157              	.L8:
-  49:Core/Src/main.c ****             BUT2_triggered=0;
-  50:Core/Src/main.c ****         }
-  51:Core/Src/main.c **** 
-  52:Core/Src/main.c ****         if (light_up_mode>>1 & (light_amount>0)) light_amount=light_amount-1;
- 158              		.loc 1 52 9 is_stmt 1 view .LVU48
- 159              		.loc 1 52 45 is_stmt 0 view .LVU49
- 160 0056 131E     		subs	r3, r2, #0
- 161 0058 18BF     		it	ne
- 162 005a 0123     		movne	r3, #1
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 5
-
-
- 163              		.loc 1 52 12 view .LVU50
- 164 005c 13EA5103 		ands	r3, r3, r1, lsr #1
- 165 0060 1ED0     		beq	.L9
- 166              		.loc 1 52 50 is_stmt 1 discriminator 1 view .LVU51
- 167              		.loc 1 52 62 is_stmt 0 discriminator 1 view .LVU52
- 168 0062 013A     		subs	r2, r2, #1
- 169              	.LVL19:
- 170              		.loc 1 52 62 discriminator 1 view .LVU53
- 171 0064 D2B2     		uxtb	r2, r2
- 172              	.LVL20:
- 173              	.L10:
-  53:Core/Src/main.c ****         else if (light_up_mode & (light_amount<6)) light_amount=light_amount+1;
-  54:Core/Src/main.c **** 
-  55:Core/Src/main.c ****         if (light_amount==1) {
- 174              		.loc 1 55 9 is_stmt 1 view .LVU54
- 175              		.loc 1 55 12 is_stmt 0 view .LVU55
- 176 0066 012A     		cmp	r2, #1
- 177 0068 24D0     		beq	.L26
-  56:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  57:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
-  58:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
-  59:Core/Src/main.c ****         }
-  60:Core/Src/main.c ****         else if (light_amount==2) {
- 178              		.loc 1 60 14 is_stmt 1 view .LVU56
- 179              		.loc 1 60 17 is_stmt 0 view .LVU57
- 180 006a 022A     		cmp	r2, #2
- 181 006c 3FD0     		beq	.L27
-  61:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  62:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+BR_MUL*LED3_SET);
-  63:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
-  64:Core/Src/main.c ****         }
-  65:Core/Src/main.c ****         else if (light_amount==3) {
- 182              		.loc 1 65 14 is_stmt 1 view .LVU58
- 183              		.loc 1 65 17 is_stmt 0 view .LVU59
- 184 006e 032A     		cmp	r2, #3
- 185 0070 4DD0     		beq	.L28
-  66:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  67:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
-  68:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
-  69:Core/Src/main.c ****         }
-  70:Core/Src/main.c ****         else if (light_amount==4) {
- 186              		.loc 1 70 14 is_stmt 1 view .LVU60
- 187              		.loc 1 70 17 is_stmt 0 view .LVU61
- 188 0072 042A     		cmp	r2, #4
- 189 0074 59D0     		beq	.L29
-  71:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  72:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
-  73:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+BR_MUL*(LED5_SET+LED6_SET));
-  74:Core/Src/main.c ****         }
-  75:Core/Src/main.c ****         else if (light_amount==5) {
- 190              		.loc 1 75 14 is_stmt 1 view .LVU62
- 191              		.loc 1 75 17 is_stmt 0 view .LVU63
- 192 0076 052A     		cmp	r2, #5
- 193 0078 65D0     		beq	.L30
-  76:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  77:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
-  78:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+BR_MUL*LED6_SET);
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 6
-
-
-  79:Core/Src/main.c ****         }
-  80:Core/Src/main.c ****         else if (light_amount==6) {
- 194              		.loc 1 80 14 is_stmt 1 view .LVU64
- 195              		.loc 1 80 17 is_stmt 0 view .LVU65
- 196 007a 062A     		cmp	r2, #6
- 197 007c 71D0     		beq	.L31
-  81:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED1_SET);
-  82:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
-  83:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+LED6_SET);
-  84:Core/Src/main.c ****         }
-  85:Core/Src/main.c ****         else {
-  86:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*LED1_SET);
- 198              		.loc 1 86 13 is_stmt 1 view .LVU66
- 199 007e 3F49     		ldr	r1, .L32
- 200 0080 8B69     		ldr	r3, [r1, #24]
- 201 0082 43F48037 		orr	r7, r3, #65536
- 202 0086 8F61     		str	r7, [r1, #24]
-  87:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
- 203              		.loc 1 87 13 view .LVU67
- 204 0088 43F4E027 		orr	r7, r3, #458752
- 205 008c 8F61     		str	r7, [r1, #24]
-  88:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
- 206              		.loc 1 88 13 view .LVU68
- 207 008e 43F47C13 		orr	r3, r3, #4128768
- 208 0092 8B61     		str	r3, [r1, #24]
- 209 0094 1DE0     		b	.L2
- 210              	.LVL21:
- 211              	.L23:
-  45:Core/Src/main.c ****             BUT2_triggered=1;
- 212              		.loc 1 45 31 is_stmt 0 view .LVU69
- 213 0096 0221     		movs	r1, #2
- 214              	.LVL22:
-  46:Core/Src/main.c ****         }
- 215              		.loc 1 46 27 view .LVU70
- 216 0098 0126     		movs	r6, #1
- 217              	.LVL23:
-  46:Core/Src/main.c ****         }
- 218              		.loc 1 46 27 view .LVU71
- 219 009a DCE7     		b	.L8
- 220              	.LVL24:
- 221              	.L24:
+  43:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT3) && BUT3_triggered){
+  44:Core/Src/main.c ****             if (toggle_count_3>=HOLD_TOGGLE && speed_mode) speed_mode--;
+  45:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+  46:Core/Src/main.c ****             
+  47:Core/Src/main.c ****             BUT3_triggered=0;
+  48:Core/Src/main.c ****             toggle_count_3=0;
   49:Core/Src/main.c ****         }
- 222              		.loc 1 49 27 view .LVU72
- 223 009c 0026     		movs	r6, #0
- 224              	.LVL25:
-  49:Core/Src/main.c ****         }
- 225              		.loc 1 49 27 view .LVU73
- 226 009e DAE7     		b	.L8
- 227              	.LVL26:
- 228              	.L9:
-  53:Core/Src/main.c **** 
- 229              		.loc 1 53 14 is_stmt 1 view .LVU74
-  53:Core/Src/main.c **** 
- 230              		.loc 1 53 32 is_stmt 0 view .LVU75
- 231 00a0 052A     		cmp	r2, #5
- 232 00a2 8CBF     		ite	hi
- 233 00a4 0021     		movhi	r1, #0
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 7
+  50:Core/Src/main.c **** 
+  51:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT1)){     //Проверка сигнала на GPIO_A IDR 5 - В
+  94              		.loc 1 51 9 is_stmt 1 view .LVU25
+  95              		.loc 1 51 11 is_stmt 0 view .LVU26
+  96 0028 13F00109 		ands	r9, r3, #1
+  97 002c 2ED0     		beq	.L8
+  52:Core/Src/main.c ****             if (!toggle_count_1) BUT1_triggered=1;
+  98              		.loc 1 52 13 is_stmt 1 view .LVU27
+  99              		.loc 1 52 16 is_stmt 0 view .LVU28
+ 100 002e 0CB3     		cbz	r4, .L30
+  53:Core/Src/main.c ****             if (toggle_count_1<HOLD_TOGGLE) toggle_count_1++;
+ 101              		.loc 1 53 13 is_stmt 1 view .LVU29
+ 102              		.loc 1 53 16 is_stmt 0 view .LVU30
+ 103 0030 9048     		ldr	r0, .L47
+ 104 0032 8442     		cmp	r4, r0
+ 105 0034 20D9     		bls	.L9
+  34:Core/Src/main.c **** 
+ 106              		.loc 1 34 17 view .LVU31
+ 107 0036 0020     		movs	r0, #0
+ 108 0038 20E0     		b	.L10
+ 109              	.L4:
+  43:Core/Src/main.c ****             if (toggle_count_3>=HOLD_TOGGLE && speed_mode) speed_mode--;
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 4
 
 
- 234 00a6 01F00101 		andls	r1, r1, #1
- 235              	.LVL27:
-  53:Core/Src/main.c **** 
- 236              		.loc 1 53 17 view .LVU76
- 237 00aa 0029     		cmp	r1, #0
- 238 00ac DBD0     		beq	.L10
-  53:Core/Src/main.c **** 
- 239              		.loc 1 53 52 is_stmt 1 discriminator 1 view .LVU77
-  53:Core/Src/main.c **** 
- 240              		.loc 1 53 64 is_stmt 0 discriminator 1 view .LVU78
- 241 00ae 0132     		adds	r2, r2, #1
- 242              	.LVL28:
-  53:Core/Src/main.c **** 
- 243              		.loc 1 53 64 discriminator 1 view .LVU79
- 244 00b0 D2B2     		uxtb	r2, r2
- 245 00b2 D8E7     		b	.L10
- 246              	.LVL29:
- 247              	.L26:
-  56:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
- 248              		.loc 1 56 13 is_stmt 1 view .LVU80
- 249 00b4 3149     		ldr	r1, .L32
- 250 00b6 8B69     		ldr	r3, [r1, #24]
- 251 00b8 43F00107 		orr	r7, r3, #1
- 252 00bc 8F61     		str	r7, [r1, #24]
-  57:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
- 253              		.loc 1 57 13 view .LVU81
- 254 00be 43F4C027 		orr	r7, r3, #393216
- 255 00c2 47F00107 		orr	r7, r7, #1
- 256 00c6 8F61     		str	r7, [r1, #24]
-  58:Core/Src/main.c ****         }
- 257              		.loc 1 58 13 view .LVU82
- 258 00c8 43F47813 		orr	r3, r3, #4063232
- 259 00cc 43F00103 		orr	r3, r3, #1
- 260 00d0 8B61     		str	r3, [r1, #24]
- 261              	.LVL30:
- 262              	.L2:
-  58:Core/Src/main.c ****         }
- 263              		.loc 1 58 13 is_stmt 0 view .LVU83
- 264              	.LBE2:
-  24:Core/Src/main.c ****         uint8_t light_up_mode=0;    // режим: включаем (1)/выключаем (2) ди
- 265              		.loc 1 24 5 is_stmt 1 view .LVU84
- 266              	.LBB3:
-  25:Core/Src/main.c **** 
- 267              		.loc 1 25 9 view .LVU85
-  27:Core/Src/main.c ****             if(is_reverse) is_reverse=0;
- 268              		.loc 1 27 9 view .LVU86
-  27:Core/Src/main.c ****             if(is_reverse) is_reverse=0;
- 269              		.loc 1 27 12 is_stmt 0 view .LVU87
- 270 00d2 2A4B     		ldr	r3, .L32
- 271 00d4 D3F81034 		ldr	r3, [r3, #1040]
-  27:Core/Src/main.c ****             if(is_reverse) is_reverse=0;
- 272              		.loc 1 27 11 view .LVU88
- 273 00d8 13F00401 		ands	r1, r3, #4
- 274 00dc 99D0     		beq	.L3
-  27:Core/Src/main.c ****             if(is_reverse) is_reverse=0;
- 275              		.loc 1 27 38 discriminator 1 view .LVU89
- 276 00de 0028     		cmp	r0, #0
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 8
+ 110              		.loc 1 43 14 is_stmt 1 view .LVU32
+  43:Core/Src/main.c ****             if (toggle_count_3>=HOLD_TOGGLE && speed_mode) speed_mode--;
+ 111              		.loc 1 43 44 is_stmt 0 discriminator 1 view .LVU33
+ 112 003a BEF1000F 		cmp	lr, #0
+ 113 003e F3D0     		beq	.L6
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 114              		.loc 1 44 13 is_stmt 1 view .LVU34
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 115              		.loc 1 44 16 is_stmt 0 view .LVU35
+ 116 0040 DFF830E2 		ldr	lr, .L47
+ 117              	.LVL6:
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 118              		.loc 1 44 16 view .LVU36
+ 119 0044 7645     		cmp	r6, lr
+ 120 0046 06D9     		bls	.L7
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 121              		.loc 1 44 45 discriminator 1 view .LVU37
+ 122 0048 8FB1     		cbz	r7, .L28
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 123              		.loc 1 44 60 is_stmt 1 discriminator 2 view .LVU38
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 124              		.loc 1 44 70 is_stmt 0 discriminator 2 view .LVU39
+ 125 004a 013F     		subs	r7, r7, #1
+ 126              	.LVL7:
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 127              		.loc 1 44 70 discriminator 2 view .LVU40
+ 128 004c FFB2     		uxtb	r7, r7
+ 129              	.LVL8:
+  48:Core/Src/main.c ****         }
+ 130              		.loc 1 48 27 view .LVU41
+ 131 004e 0646     		mov	r6, r0
+ 132              	.LVL9:
+  47:Core/Src/main.c ****             toggle_count_3=0;
+ 133              		.loc 1 47 27 view .LVU42
+ 134 0050 4FF0000E 		mov	lr, #0
+  44:Core/Src/main.c ****             else if (toggle_count_3<HOLD_TOGGLE && speed_mode<2) speed_mode++;
+ 135              		.loc 1 44 70 view .LVU43
+ 136 0054 E8E7     		b	.L6
+ 137              	.LVL10:
+ 138              	.L7:
+  45:Core/Src/main.c ****             
+ 139              		.loc 1 45 49 discriminator 1 view .LVU44
+ 140 0056 012F     		cmp	r7, #1
+ 141 0058 03D9     		bls	.L38
+  48:Core/Src/main.c ****         }
+ 142              		.loc 1 48 27 view .LVU45
+ 143 005a 0646     		mov	r6, r0
+ 144              	.LVL11:
+  47:Core/Src/main.c ****             toggle_count_3=0;
+ 145              		.loc 1 47 27 view .LVU46
+ 146 005c 4FF0000E 		mov	lr, #0
+ 147 0060 E2E7     		b	.L6
+ 148              	.LVL12:
+ 149              	.L38:
+  45:Core/Src/main.c ****             
+ 150              		.loc 1 45 66 is_stmt 1 discriminator 2 view .LVU47
+  45:Core/Src/main.c ****             
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 5
 
 
- 277 00e0 97D1     		bne	.L3
-  28:Core/Src/main.c ****             else is_reverse=1;
- 278              		.loc 1 28 13 is_stmt 1 view .LVU90
-  28:Core/Src/main.c ****             else is_reverse=1;
- 279              		.loc 1 28 15 is_stmt 0 view .LVU91
- 280 00e2 002C     		cmp	r4, #0
- 281 00e4 9FD0     		beq	.L18
- 282 00e6 2146     		mov	r1, r4
-  28:Core/Src/main.c ****             else is_reverse=1;
- 283              		.loc 1 28 38 discriminator 1 view .LVU92
- 284 00e8 0446     		mov	r4, r0
- 285              	.LVL31:
-  30:Core/Src/main.c ****         }
- 286              		.loc 1 30 27 view .LVU93
- 287 00ea 0846     		mov	r0, r1
- 288              	.LVL32:
-  30:Core/Src/main.c ****         }
- 289              		.loc 1 30 27 view .LVU94
- 290 00ec 93E7     		b	.L4
- 291              	.LVL33:
- 292              	.L27:
-  61:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+BR_MUL*LED3_SET);
- 293              		.loc 1 61 13 is_stmt 1 view .LVU95
- 294 00ee 2349     		ldr	r1, .L32
- 295 00f0 8B69     		ldr	r3, [r1, #24]
- 296 00f2 43F00107 		orr	r7, r3, #1
- 297 00f6 8F61     		str	r7, [r1, #24]
-  62:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
- 298              		.loc 1 62 13 view .LVU96
- 299 00f8 43F48027 		orr	r7, r3, #262144
- 300 00fc 47F00307 		orr	r7, r7, #3
- 301 0100 8F61     		str	r7, [r1, #24]
-  63:Core/Src/main.c ****         }
- 302              		.loc 1 63 13 view .LVU97
- 303 0102 43F47013 		orr	r3, r3, #3932160
- 304 0106 43F00303 		orr	r3, r3, #3
- 305 010a 8B61     		str	r3, [r1, #24]
- 306 010c E1E7     		b	.L2
- 307              	.L28:
-  66:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
- 308              		.loc 1 66 13 view .LVU98
- 309 010e 1B49     		ldr	r1, .L32
- 310 0110 8B69     		ldr	r3, [r1, #24]
- 311 0112 43F00107 		orr	r7, r3, #1
- 312 0116 8F61     		str	r7, [r1, #24]
-  67:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
- 313              		.loc 1 67 13 view .LVU99
- 314 0118 43F00707 		orr	r7, r3, #7
- 315 011c 8F61     		str	r7, [r1, #24]
-  68:Core/Src/main.c ****         }
- 316              		.loc 1 68 13 view .LVU100
- 317 011e 43F46013 		orr	r3, r3, #3670016
- 318 0122 43F00703 		orr	r3, r3, #7
- 319 0126 8B61     		str	r3, [r1, #24]
- 320 0128 D3E7     		b	.L2
- 321              	.L29:
-  71:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 9
+ 151              		.loc 1 45 76 is_stmt 0 discriminator 2 view .LVU48
+ 152 0062 0137     		adds	r7, r7, #1
+ 153              	.LVL13:
+  45:Core/Src/main.c ****             
+ 154              		.loc 1 45 76 discriminator 2 view .LVU49
+ 155 0064 FFB2     		uxtb	r7, r7
+ 156              	.LVL14:
+  48:Core/Src/main.c ****         }
+ 157              		.loc 1 48 27 view .LVU50
+ 158 0066 0646     		mov	r6, r0
+ 159              	.LVL15:
+  47:Core/Src/main.c ****             toggle_count_3=0;
+ 160              		.loc 1 47 27 view .LVU51
+ 161 0068 4FF0000E 		mov	lr, #0
+ 162 006c DCE7     		b	.L6
+ 163              	.LVL16:
+ 164              	.L28:
+  47:Core/Src/main.c ****             toggle_count_3=0;
+ 165              		.loc 1 47 27 view .LVU52
+ 166 006e BE46     		mov	lr, r7
+  48:Core/Src/main.c ****         }
+ 167              		.loc 1 48 27 view .LVU53
+ 168 0070 0646     		mov	r6, r0
+ 169              	.LVL17:
+  48:Core/Src/main.c ****         }
+ 170              		.loc 1 48 27 view .LVU54
+ 171 0072 D9E7     		b	.L6
+ 172              	.LVL18:
+ 173              	.L30:
+  52:Core/Src/main.c ****             if (toggle_count_1<HOLD_TOGGLE) toggle_count_1++;
+ 174              		.loc 1 52 48 discriminator 1 view .LVU55
+ 175 0074 4FF0010C 		mov	ip, #1
+ 176              	.LVL19:
+ 177              	.L9:
+ 178              		.loc 1 53 45 is_stmt 1 discriminator 1 view .LVU56
+ 179              		.loc 1 53 59 is_stmt 0 discriminator 1 view .LVU57
+ 180 0078 0134     		adds	r4, r4, #1
+ 181              	.LVL20:
+  34:Core/Src/main.c **** 
+ 182              		.loc 1 34 17 view .LVU58
+ 183 007a 0020     		movs	r0, #0
+ 184              	.LVL21:
+ 185              	.L10:
+  54:Core/Src/main.c ****         }
+  55:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT1) && BUT1_triggered){
+  56:Core/Src/main.c ****             if (toggle_count_1>=HOLD_TOGGLE) light_up_mode=3;
+  57:Core/Src/main.c ****             else light_up_mode=1;
+  58:Core/Src/main.c **** 
+  59:Core/Src/main.c ****             BUT1_triggered=0;
+  60:Core/Src/main.c ****             toggle_count_1=0;
+  61:Core/Src/main.c ****         }
+  62:Core/Src/main.c **** 
+  63:Core/Src/main.c ****         if(BIT_READ(GPIO_B+IDR,BUT2)){     //Проверка сигнала на GPIO_A IDR 6 - В
+ 186              		.loc 1 63 9 is_stmt 1 view .LVU59
+ 187              		.loc 1 63 11 is_stmt 0 view .LVU60
+ 188 007c 13F00203 		ands	r3, r3, #2
+ 189 0080 23D0     		beq	.L11
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 6
 
 
- 322              		.loc 1 71 13 view .LVU101
- 323 012a 1449     		ldr	r1, .L32
- 324 012c 8B69     		ldr	r3, [r1, #24]
- 325 012e 43F00107 		orr	r7, r3, #1
- 326 0132 8F61     		str	r7, [r1, #24]
-  72:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+BR_MUL*(LED5_SET+LED6_SET));
- 327              		.loc 1 72 13 view .LVU102
- 328 0134 43F00707 		orr	r7, r3, #7
- 329 0138 8F61     		str	r7, [r1, #24]
+  64:Core/Src/main.c ****             if (!toggle_count_2) BUT2_triggered=1;
+ 190              		.loc 1 64 13 is_stmt 1 view .LVU61
+ 191              		.loc 1 64 16 is_stmt 0 view .LVU62
+ 192 0082 ADB1     		cbz	r5, .L34
+  65:Core/Src/main.c ****             if (toggle_count_2<HOLD_TOGGLE) toggle_count_2++;
+ 193              		.loc 1 65 13 is_stmt 1 view .LVU63
+ 194              		.loc 1 65 16 is_stmt 0 view .LVU64
+ 195 0084 7B4B     		ldr	r3, .L47
+ 196 0086 9D42     		cmp	r5, r3
+ 197 0088 15D8     		bhi	.L13
+ 198              		.loc 1 65 16 view .LVU65
+ 199 008a 13E0     		b	.L12
+ 200              	.LVL22:
+ 201              	.L8:
+  55:Core/Src/main.c ****             if (toggle_count_1>=HOLD_TOGGLE) light_up_mode=3;
+ 202              		.loc 1 55 14 is_stmt 1 view .LVU66
+  55:Core/Src/main.c ****             if (toggle_count_1>=HOLD_TOGGLE) light_up_mode=3;
+ 203              		.loc 1 55 44 is_stmt 0 discriminator 1 view .LVU67
+ 204 008c BCF1000F 		cmp	ip, #0
+ 205 0090 07D0     		beq	.L32
+  56:Core/Src/main.c ****             else light_up_mode=1;
+ 206              		.loc 1 56 13 is_stmt 1 view .LVU68
+  56:Core/Src/main.c ****             else light_up_mode=1;
+ 207              		.loc 1 56 16 is_stmt 0 view .LVU69
+ 208 0092 7848     		ldr	r0, .L47
+ 209 0094 8442     		cmp	r4, r0
+ 210 0096 06D9     		bls	.L33
+  60:Core/Src/main.c ****         }
+ 211              		.loc 1 60 27 view .LVU70
+ 212 0098 4C46     		mov	r4, r9
+ 213              	.LVL23:
+  56:Core/Src/main.c ****             else light_up_mode=1;
+ 214              		.loc 1 56 59 discriminator 1 view .LVU71
+ 215 009a 0320     		movs	r0, #3
+  59:Core/Src/main.c ****             toggle_count_1=0;
+ 216              		.loc 1 59 27 view .LVU72
+ 217 009c 4FF0000C 		mov	ip, #0
+ 218              	.LVL24:
+  59:Core/Src/main.c ****             toggle_count_1=0;
+ 219              		.loc 1 59 27 view .LVU73
+ 220 00a0 ECE7     		b	.L10
+ 221              	.LVL25:
+ 222              	.L32:
+  34:Core/Src/main.c **** 
+ 223              		.loc 1 34 17 view .LVU74
+ 224 00a2 6046     		mov	r0, ip
+ 225 00a4 EAE7     		b	.L10
+ 226              	.L33:
+  57:Core/Src/main.c **** 
+ 227              		.loc 1 57 31 view .LVU75
+ 228 00a6 6046     		mov	r0, ip
+  60:Core/Src/main.c ****         }
+ 229              		.loc 1 60 27 view .LVU76
+ 230 00a8 4C46     		mov	r4, r9
+ 231              	.LVL26:
+  59:Core/Src/main.c ****             toggle_count_1=0;
+ 232              		.loc 1 59 27 view .LVU77
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 7
+
+
+ 233 00aa 4FF0000C 		mov	ip, #0
+ 234              	.LVL27:
+  59:Core/Src/main.c ****             toggle_count_1=0;
+ 235              		.loc 1 59 27 view .LVU78
+ 236 00ae E5E7     		b	.L10
+ 237              	.LVL28:
+ 238              	.L34:
+  64:Core/Src/main.c ****             if (toggle_count_2<HOLD_TOGGLE) toggle_count_2++;
+ 239              		.loc 1 64 48 discriminator 1 view .LVU79
+ 240 00b0 4FF00108 		mov	r8, #1
+ 241              	.LVL29:
+ 242              	.L12:
+ 243              		.loc 1 65 45 is_stmt 1 discriminator 1 view .LVU80
+ 244              		.loc 1 65 59 is_stmt 0 discriminator 1 view .LVU81
+ 245 00b4 0135     		adds	r5, r5, #1
+ 246              	.LVL30:
+ 247              	.L13:
+  66:Core/Src/main.c ****         }
+  67:Core/Src/main.c ****         else if(!BIT_READ(GPIO_B+IDR,BUT2) && BUT2_triggered){
+  68:Core/Src/main.c ****             if (toggle_count_2>=HOLD_TOGGLE) light_up_mode=4;
+  69:Core/Src/main.c ****             else light_up_mode=2;
+  70:Core/Src/main.c ****             
+  71:Core/Src/main.c ****             BUT2_triggered=0;
+  72:Core/Src/main.c ****             toggle_count_2=0;
   73:Core/Src/main.c ****         }
- 330              		.loc 1 73 13 view .LVU103
- 331 013a 43F44013 		orr	r3, r3, #3145728
- 332 013e 43F00F03 		orr	r3, r3, #15
- 333 0142 8B61     		str	r3, [r1, #24]
- 334 0144 C5E7     		b	.L2
- 335              	.L30:
-  76:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
- 336              		.loc 1 76 13 view .LVU104
- 337 0146 0D49     		ldr	r1, .L32
- 338 0148 8B69     		ldr	r3, [r1, #24]
- 339 014a 43F00107 		orr	r7, r3, #1
- 340 014e 8F61     		str	r7, [r1, #24]
-  77:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+BR_MUL*LED6_SET);
- 341              		.loc 1 77 13 view .LVU105
- 342 0150 43F00707 		orr	r7, r3, #7
- 343 0154 8F61     		str	r7, [r1, #24]
-  78:Core/Src/main.c ****         }
- 344              		.loc 1 78 13 view .LVU106
- 345 0156 43F40013 		orr	r3, r3, #2097152
- 346 015a 43F01F03 		orr	r3, r3, #31
- 347 015e 8B61     		str	r3, [r1, #24]
- 348 0160 B7E7     		b	.L2
- 349              	.L31:
-  81:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
- 350              		.loc 1 81 13 view .LVU107
- 351 0162 0649     		ldr	r1, .L32
- 352 0164 8B69     		ldr	r3, [r1, #24]
- 353 0166 43F00107 		orr	r7, r3, #1
- 354 016a 8F61     		str	r7, [r1, #24]
-  82:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+LED6_SET);
- 355              		.loc 1 82 13 view .LVU108
- 356 016c 43F00707 		orr	r7, r3, #7
- 357 0170 8F61     		str	r7, [r1, #24]
-  83:Core/Src/main.c ****         }
- 358              		.loc 1 83 13 view .LVU109
- 359 0172 43F03F03 		orr	r3, r3, #63
- 360 0176 8B61     		str	r3, [r1, #24]
- 361 0178 ABE7     		b	.L2
- 362              	.L33:
- 363 017a 00BF     		.align	2
- 364              	.L32:
- 365 017c 00000240 		.word	1073872896
- 366              	.LBE3:
- 367              		.cfi_endproc
- 368              	.LFE0:
- 370              		.text
- 371              	.Letext0:
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 10
+  74:Core/Src/main.c ****         
+  75:Core/Src/main.c ****         if (light_up_mode==1) light_amount=(light_amount+1)%7;
+ 248              		.loc 1 75 9 is_stmt 1 view .LVU82
+ 249              		.loc 1 75 12 is_stmt 0 view .LVU83
+ 250 00b6 0128     		cmp	r0, #1
+ 251 00b8 12D0     		beq	.L39
+ 252              	.LVL31:
+ 253              	.L15:
+  76:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 254              		.loc 1 76 14 is_stmt 1 view .LVU84
+ 255              		.loc 1 76 17 is_stmt 0 view .LVU85
+ 256 00ba 0228     		cmp	r0, #2
+ 257 00bc 41D0     		beq	.L40
+  77:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 258              		.loc 1 77 14 is_stmt 1 view .LVU86
+ 259              		.loc 1 77 17 is_stmt 0 view .LVU87
+ 260 00be 0328     		cmp	r0, #3
+ 261 00c0 53D0     		beq	.L35
+  78:Core/Src/main.c ****         else if (light_up_mode==4) light_amount=0;
+ 262              		.loc 1 78 14 is_stmt 1 view .LVU88
+ 263              		.loc 1 78 17 is_stmt 0 view .LVU89
+ 264 00c2 0428     		cmp	r0, #4
+ 265 00c4 18D1     		bne	.L16
+ 266              		.loc 1 78 48 discriminator 1 view .LVU90
+ 267 00c6 0022     		movs	r2, #0
+ 268              	.LVL32:
+ 269              		.loc 1 78 48 discriminator 1 view .LVU91
+ 270 00c8 16E0     		b	.L16
+ 271              	.LVL33:
+ 272              	.L11:
+  67:Core/Src/main.c ****             if (toggle_count_2>=HOLD_TOGGLE) light_up_mode=4;
+ 273              		.loc 1 67 14 is_stmt 1 view .LVU92
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 8
 
 
- 372              		.file 2 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
- 373              		.file 3 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
- 374              		.file 4 "Core/Inc/init.h"
-ARM GAS  C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s 			page 11
+  67:Core/Src/main.c ****             if (toggle_count_2>=HOLD_TOGGLE) light_up_mode=4;
+ 274              		.loc 1 67 44 is_stmt 0 discriminator 1 view .LVU93
+ 275 00ca B8F1000F 		cmp	r8, #0
+ 276 00ce F2D0     		beq	.L13
+  68:Core/Src/main.c ****             else light_up_mode=2;
+ 277              		.loc 1 68 13 is_stmt 1 view .LVU94
+  68:Core/Src/main.c ****             else light_up_mode=2;
+ 278              		.loc 1 68 16 is_stmt 0 view .LVU95
+ 279 00d0 6848     		ldr	r0, .L47
+ 280              	.LVL34:
+  68:Core/Src/main.c ****             else light_up_mode=2;
+ 281              		.loc 1 68 16 view .LVU96
+ 282 00d2 8542     		cmp	r5, r0
+ 283 00d4 30D8     		bhi	.L14
+  72:Core/Src/main.c ****         }
+ 284              		.loc 1 72 27 view .LVU97
+ 285 00d6 1D46     		mov	r5, r3
+ 286              	.LVL35:
+  69:Core/Src/main.c ****             
+ 287              		.loc 1 69 31 view .LVU98
+ 288 00d8 0220     		movs	r0, #2
+  71:Core/Src/main.c ****             toggle_count_2=0;
+ 289              		.loc 1 71 27 view .LVU99
+ 290 00da 4FF00008 		mov	r8, #0
+ 291              	.LVL36:
+  71:Core/Src/main.c ****             toggle_count_2=0;
+ 292              		.loc 1 71 27 view .LVU100
+ 293 00de ECE7     		b	.L15
+ 294              	.LVL37:
+ 295              	.L39:
+  75:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 296              		.loc 1 75 31 is_stmt 1 discriminator 1 view .LVU101
+  75:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 297              		.loc 1 75 57 is_stmt 0 discriminator 1 view .LVU102
+ 298 00e0 0132     		adds	r2, r2, #1
+ 299              	.LVL38:
+  75:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 300              		.loc 1 75 60 discriminator 1 view .LVU103
+ 301 00e2 6548     		ldr	r0, .L47+4
+ 302              	.LVL39:
+  75:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 303              		.loc 1 75 60 discriminator 1 view .LVU104
+ 304 00e4 80FB0230 		smull	r3, r0, r0, r2
+ 305 00e8 1044     		add	r0, r0, r2
+ 306 00ea D317     		asrs	r3, r2, #31
+ 307 00ec C3EBA003 		rsb	r3, r3, r0, asr #2
+ 308 00f0 C3EBC303 		rsb	r3, r3, r3, lsl #3
+ 309 00f4 D31A     		subs	r3, r2, r3
+  75:Core/Src/main.c ****         else if (light_up_mode==2) light_amount=abs(-light_amount-6)%7;
+ 310              		.loc 1 75 43 discriminator 1 view .LVU105
+ 311 00f6 5AB2     		sxtb	r2, r3
+ 312              	.LVL40:
+ 313              	.L16:
+  79:Core/Src/main.c **** 
+  80:Core/Src/main.c ****         if (tick_counter & BLINK_MASK>>(speed_mode)){
+ 314              		.loc 1 80 9 is_stmt 1 view .LVU106
+ 315              		.loc 1 80 38 is_stmt 0 view .LVU107
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 9
+
+
+ 316 00f8 4FF44043 		mov	r3, #49152
+ 317 00fc FB40     		lsrs	r3, r3, r7
+ 318              		.loc 1 80 12 view .LVU108
+ 319 00fe 0B42     		tst	r3, r1
+ 320 0100 00F09780 		beq	.L18
+  81:Core/Src/main.c ****             if (light_amount==1) {
+ 321              		.loc 1 81 13 is_stmt 1 view .LVU109
+ 322              		.loc 1 81 16 is_stmt 0 view .LVU110
+ 323 0104 012A     		cmp	r2, #1
+ 324 0106 32D0     		beq	.L41
+  82:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+  83:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
+  84:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+  85:Core/Src/main.c ****             }
+  86:Core/Src/main.c ****             else if (light_amount==2) {
+ 325              		.loc 1 86 18 is_stmt 1 view .LVU111
+ 326              		.loc 1 86 21 is_stmt 0 view .LVU112
+ 327 0108 022A     		cmp	r2, #2
+ 328 010a 42D0     		beq	.L42
+  87:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+  88:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+BR_MUL*LED3_SET);
+  89:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+  90:Core/Src/main.c ****             }
+  91:Core/Src/main.c ****             else if (light_amount==3) {
+ 329              		.loc 1 91 18 is_stmt 1 view .LVU113
+ 330              		.loc 1 91 21 is_stmt 0 view .LVU114
+ 331 010c 032A     		cmp	r2, #3
+ 332 010e 52D0     		beq	.L43
+  92:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+  93:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+  94:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+  95:Core/Src/main.c ****             }
+  96:Core/Src/main.c ****             else if (light_amount==4) {
+ 333              		.loc 1 96 18 is_stmt 1 view .LVU115
+ 334              		.loc 1 96 21 is_stmt 0 view .LVU116
+ 335 0110 042A     		cmp	r2, #4
+ 336 0112 60D0     		beq	.L44
+  97:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+  98:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+  99:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+BR_MUL*(LED5_SET+LED6_SET));
+ 100:Core/Src/main.c ****             }
+ 101:Core/Src/main.c ****             else if (light_amount==5) {
+ 337              		.loc 1 101 18 is_stmt 1 view .LVU117
+ 338              		.loc 1 101 21 is_stmt 0 view .LVU118
+ 339 0114 052A     		cmp	r2, #5
+ 340 0116 6ED0     		beq	.L45
+ 102:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+ 103:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ 104:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+BR_MUL*LED6_SET);
+ 105:Core/Src/main.c ****             }
+ 106:Core/Src/main.c ****             else if (light_amount==6) {
+ 341              		.loc 1 106 18 is_stmt 1 view .LVU119
+ 342              		.loc 1 106 21 is_stmt 0 view .LVU120
+ 343 0118 062A     		cmp	r2, #6
+ 344 011a 7CD0     		beq	.L46
+ 107:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED1_SET);
+ 108:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 10
+
+
+ 109:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+LED6_SET);
+ 110:Core/Src/main.c ****             }
+ 111:Core/Src/main.c ****             else {
+ 112:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*LED1_SET);
+ 345              		.loc 1 112 17 is_stmt 1 view .LVU121
+ 346 011c 5748     		ldr	r0, .L47+8
+ 347 011e 8369     		ldr	r3, [r0, #24]
+ 348 0120 43F48039 		orr	r9, r3, #65536
+ 349 0124 C0F81890 		str	r9, [r0, #24]
+ 113:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
+ 350              		.loc 1 113 17 view .LVU122
+ 351 0128 43F4E029 		orr	r9, r3, #458752
+ 352 012c C0F81890 		str	r9, [r0, #24]
+ 114:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+ 353              		.loc 1 114 17 view .LVU123
+ 354 0130 43F47C13 		orr	r3, r3, #4128768
+ 355 0134 8361     		str	r3, [r0, #24]
+ 356 0136 89E0     		b	.L2
+ 357              	.LVL41:
+ 358              	.L14:
+  72:Core/Src/main.c ****         }
+ 359              		.loc 1 72 27 is_stmt 0 view .LVU124
+ 360 0138 1D46     		mov	r5, r3
+ 361              	.LVL42:
+  68:Core/Src/main.c ****             else light_up_mode=2;
+ 362              		.loc 1 68 59 discriminator 1 view .LVU125
+ 363 013a 0420     		movs	r0, #4
+  71:Core/Src/main.c ****             toggle_count_2=0;
+ 364              		.loc 1 71 27 view .LVU126
+ 365 013c 4FF00008 		mov	r8, #0
+ 366              	.LVL43:
+  71:Core/Src/main.c ****             toggle_count_2=0;
+ 367              		.loc 1 71 27 view .LVU127
+ 368 0140 BBE7     		b	.L15
+ 369              	.LVL44:
+ 370              	.L40:
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 371              		.loc 1 76 36 is_stmt 1 discriminator 1 view .LVU128
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 372              		.loc 1 76 66 is_stmt 0 discriminator 1 view .LVU129
+ 373 0142 C2F1FF22 		rsb	r2, r2, #-16711936
+ 374              	.LVL45:
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 375              		.loc 1 76 66 discriminator 1 view .LVU130
+ 376 0146 02F57F02 		add	r2, r2, #16711680
+ 377 014a FA32     		adds	r2, r2, #250
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 378              		.loc 1 76 49 discriminator 1 view .LVU131
+ 379 014c 002A     		cmp	r2, #0
+ 380 014e B8BF     		it	lt
+ 381 0150 5242     		rsblt	r2, r2, #0
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 382              		.loc 1 76 69 discriminator 1 view .LVU132
+ 383 0152 4948     		ldr	r0, .L47+4
+ 384 0154 80FB0230 		smull	r3, r0, r0, r2
+ 385 0158 1044     		add	r0, r0, r2
+ 386 015a D317     		asrs	r3, r2, #31
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 11
+
+
+ 387 015c C3EBA003 		rsb	r3, r3, r0, asr #2
+ 388 0160 C3EBC303 		rsb	r3, r3, r3, lsl #3
+ 389 0164 D31A     		subs	r3, r2, r3
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 390              		.loc 1 76 48 discriminator 1 view .LVU133
+ 391 0166 5AB2     		sxtb	r2, r3
+ 392              	.LVL46:
+  76:Core/Src/main.c ****         else if (light_up_mode==3) light_amount=6;
+ 393              		.loc 1 76 48 discriminator 1 view .LVU134
+ 394 0168 C6E7     		b	.L16
+ 395              	.L35:
+  77:Core/Src/main.c ****         else if (light_up_mode==4) light_amount=0;
+ 396              		.loc 1 77 48 discriminator 1 view .LVU135
+ 397 016a 0622     		movs	r2, #6
+ 398              	.LVL47:
+  77:Core/Src/main.c ****         else if (light_up_mode==4) light_amount=0;
+ 399              		.loc 1 77 48 discriminator 1 view .LVU136
+ 400 016c C4E7     		b	.L16
+ 401              	.LVL48:
+ 402              	.L41:
+  82:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
+ 403              		.loc 1 82 17 is_stmt 1 view .LVU137
+ 404 016e 4348     		ldr	r0, .L47+8
+ 405 0170 8369     		ldr	r3, [r0, #24]
+ 406 0172 43F00109 		orr	r9, r3, #1
+ 407 0176 C0F81890 		str	r9, [r0, #24]
+  83:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+ 408              		.loc 1 83 17 view .LVU138
+ 409 017a 43F4C029 		orr	r9, r3, #393216
+ 410 017e 49F00109 		orr	r9, r9, #1
+ 411 0182 C0F81890 		str	r9, [r0, #24]
+  84:Core/Src/main.c ****             }
+ 412              		.loc 1 84 17 view .LVU139
+ 413 0186 43F47813 		orr	r3, r3, #4063232
+ 414 018a 43F00103 		orr	r3, r3, #1
+ 415 018e 8361     		str	r3, [r0, #24]
+ 416 0190 5CE0     		b	.L2
+ 417              	.L42:
+  87:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+BR_MUL*LED3_SET);
+ 418              		.loc 1 87 17 view .LVU140
+ 419 0192 3A48     		ldr	r0, .L47+8
+ 420 0194 8369     		ldr	r3, [r0, #24]
+ 421 0196 43F00109 		orr	r9, r3, #1
+ 422 019a C0F81890 		str	r9, [r0, #24]
+  88:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+ 423              		.loc 1 88 17 view .LVU141
+ 424 019e 43F48029 		orr	r9, r3, #262144
+ 425 01a2 49F00309 		orr	r9, r9, #3
+ 426 01a6 C0F81890 		str	r9, [r0, #24]
+  89:Core/Src/main.c ****             }
+ 427              		.loc 1 89 17 view .LVU142
+ 428 01aa 43F47013 		orr	r3, r3, #3932160
+ 429 01ae 43F00303 		orr	r3, r3, #3
+ 430 01b2 8361     		str	r3, [r0, #24]
+ 431 01b4 4AE0     		b	.L2
+ 432              	.L43:
+  92:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 12
+
+
+ 433              		.loc 1 92 17 view .LVU143
+ 434 01b6 3148     		ldr	r0, .L47+8
+ 435 01b8 8369     		ldr	r3, [r0, #24]
+ 436 01ba 43F00109 		orr	r9, r3, #1
+ 437 01be C0F81890 		str	r9, [r0, #24]
+  93:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+ 438              		.loc 1 93 17 view .LVU144
+ 439 01c2 43F00709 		orr	r9, r3, #7
+ 440 01c6 C0F81890 		str	r9, [r0, #24]
+  94:Core/Src/main.c ****             }
+ 441              		.loc 1 94 17 view .LVU145
+ 442 01ca 43F46013 		orr	r3, r3, #3670016
+ 443 01ce 43F00703 		orr	r3, r3, #7
+ 444 01d2 8361     		str	r3, [r0, #24]
+ 445 01d4 3AE0     		b	.L2
+ 446              	.L44:
+  97:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ 447              		.loc 1 97 17 view .LVU146
+ 448 01d6 2948     		ldr	r0, .L47+8
+ 449 01d8 8369     		ldr	r3, [r0, #24]
+ 450 01da 43F00109 		orr	r9, r3, #1
+ 451 01de C0F81890 		str	r9, [r0, #24]
+  98:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+BR_MUL*(LED5_SET+LED6_SET));
+ 452              		.loc 1 98 17 view .LVU147
+ 453 01e2 43F00709 		orr	r9, r3, #7
+ 454 01e6 C0F81890 		str	r9, [r0, #24]
+  99:Core/Src/main.c ****             }
+ 455              		.loc 1 99 17 view .LVU148
+ 456 01ea 43F44013 		orr	r3, r3, #3145728
+ 457 01ee 43F00F03 		orr	r3, r3, #15
+ 458 01f2 8361     		str	r3, [r0, #24]
+ 459 01f4 2AE0     		b	.L2
+ 460              	.L45:
+ 102:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ 461              		.loc 1 102 17 view .LVU149
+ 462 01f6 2148     		ldr	r0, .L47+8
+ 463 01f8 8369     		ldr	r3, [r0, #24]
+ 464 01fa 43F00109 		orr	r9, r3, #1
+ 465 01fe C0F81890 		str	r9, [r0, #24]
+ 103:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+BR_MUL*LED6_SET);
+ 466              		.loc 1 103 17 view .LVU150
+ 467 0202 43F00709 		orr	r9, r3, #7
+ 468 0206 C0F81890 		str	r9, [r0, #24]
+ 104:Core/Src/main.c ****             }
+ 469              		.loc 1 104 17 view .LVU151
+ 470 020a 43F40013 		orr	r3, r3, #2097152
+ 471 020e 43F01F03 		orr	r3, r3, #31
+ 472 0212 8361     		str	r3, [r0, #24]
+ 473 0214 1AE0     		b	.L2
+ 474              	.L46:
+ 107:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED2_SET+LED3_SET);
+ 475              		.loc 1 107 17 view .LVU152
+ 476 0216 1948     		ldr	r0, .L47+8
+ 477 0218 8369     		ldr	r3, [r0, #24]
+ 478 021a 43F00109 		orr	r9, r3, #1
+ 479 021e C0F81890 		str	r9, [r0, #24]
+ 108:Core/Src/main.c ****                 BIT_SET(GPIO_A+BSRR,LED4_SET+LED5_SET+LED6_SET);
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 13
+
+
+ 480              		.loc 1 108 17 view .LVU153
+ 481 0222 43F00709 		orr	r9, r3, #7
+ 482 0226 C0F81890 		str	r9, [r0, #24]
+ 109:Core/Src/main.c ****             }
+ 483              		.loc 1 109 17 view .LVU154
+ 484 022a 43F03F03 		orr	r3, r3, #63
+ 485 022e 8361     		str	r3, [r0, #24]
+ 486 0230 0CE0     		b	.L2
+ 487              	.L18:
+ 115:Core/Src/main.c ****             }
+ 116:Core/Src/main.c ****         }
+ 117:Core/Src/main.c ****         else {
+ 118:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*LED1_SET);
+ 488              		.loc 1 118 13 view .LVU155
+ 489 0232 1248     		ldr	r0, .L47+8
+ 490 0234 8369     		ldr	r3, [r0, #24]
+ 491 0236 43F48039 		orr	r9, r3, #65536
+ 492 023a C0F81890 		str	r9, [r0, #24]
+ 119:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED2_SET+LED3_SET));
+ 493              		.loc 1 119 13 view .LVU156
+ 494 023e 43F4E029 		orr	r9, r3, #458752
+ 495 0242 C0F81890 		str	r9, [r0, #24]
+ 120:Core/Src/main.c ****             BIT_SET(GPIO_A+BSRR,BR_MUL*(LED4_SET+LED5_SET+LED6_SET));
+ 496              		.loc 1 120 13 view .LVU157
+ 497 0246 43F47C13 		orr	r3, r3, #4128768
+ 498 024a 8361     		str	r3, [r0, #24]
+ 499              	.LVL49:
+ 500              	.L2:
+ 501              		.loc 1 120 13 is_stmt 0 view .LVU158
+ 502              	.LBE2:
+  33:Core/Src/main.c ****         uint8_t light_up_mode=0;    // режим: включаем (1)/выключаем (2) ди
+ 503              		.loc 1 33 5 is_stmt 1 view .LVU159
+ 504              	.LBB3:
+  34:Core/Src/main.c **** 
+ 505              		.loc 1 34 9 view .LVU160
+  36:Core/Src/main.c ****         else tick_counter=0;
+ 506              		.loc 1 36 9 view .LVU161
+  36:Core/Src/main.c ****         else tick_counter=0;
+ 507              		.loc 1 36 12 is_stmt 0 view .LVU162
+ 508 024c B1F1FF3F 		cmp	r1, #-1
+ 509 0250 3FF4E5AE 		beq	.L26
+  36:Core/Src/main.c ****         else tick_counter=0;
+ 510              		.loc 1 36 39 is_stmt 1 discriminator 1 view .LVU163
+  36:Core/Src/main.c ****         else tick_counter=0;
+ 511              		.loc 1 36 51 is_stmt 0 discriminator 1 view .LVU164
+ 512 0254 0131     		adds	r1, r1, #1
+ 513              	.LVL50:
+ 514              	.L3:
+  39:Core/Src/main.c ****             if (!toggle_count_3) BUT3_triggered=1;
+ 515              		.loc 1 39 9 is_stmt 1 view .LVU165
+  39:Core/Src/main.c ****             if (!toggle_count_3) BUT3_triggered=1;
+ 516              		.loc 1 39 12 is_stmt 0 view .LVU166
+ 517 0256 094B     		ldr	r3, .L47+8
+ 518 0258 D3F81034 		ldr	r3, [r3, #1040]
+  39:Core/Src/main.c ****             if (!toggle_count_3) BUT3_triggered=1;
+ 519              		.loc 1 39 11 view .LVU167
+ 520 025c 13F00400 		ands	r0, r3, #4
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 14
+
+
+ 521 0260 3FF4EBAE 		beq	.L4
+  40:Core/Src/main.c ****             if (toggle_count_3<HOLD_TOGGLE) toggle_count_3++;
+ 522              		.loc 1 40 13 is_stmt 1 view .LVU168
+  40:Core/Src/main.c ****             if (toggle_count_3<HOLD_TOGGLE) toggle_count_3++;
+ 523              		.loc 1 40 16 is_stmt 0 view .LVU169
+ 524 0264 002E     		cmp	r6, #0
+ 525 0266 3FF4DCAE 		beq	.L27
+  41:Core/Src/main.c ****         }
+ 526              		.loc 1 41 13 is_stmt 1 view .LVU170
+  41:Core/Src/main.c ****         }
+ 527              		.loc 1 41 16 is_stmt 0 view .LVU171
+ 528 026a 0248     		ldr	r0, .L47
+ 529 026c 8642     		cmp	r6, r0
+ 530 026e 3FF6DBAE 		bhi	.L6
+ 531 0272 D8E6     		b	.L5
+ 532              	.L48:
+ 533              		.align	2
+ 534              	.L47:
+ 535 0274 BFD40100 		.word	119999
+ 536 0278 93244992 		.word	-1840700269
+ 537 027c 00000240 		.word	1073872896
+ 538              	.LBE3:
+ 539              		.cfi_endproc
+ 540              	.LFE0:
+ 542              		.text
+ 543              	.Letext0:
+ 544              		.file 2 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 545              		.file 3 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ 546              		.file 4 "Core/Inc/init.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccEFASj9.s 			page 15
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s:21     .text.main:00000000 $t
-C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s:27     .text.main:00000000 main
-C:\Users\user\AppData\Local\Temp\cc3Kt0jB.s:365    .text.main:0000017c $d
+C:\Users\user\AppData\Local\Temp\ccEFASj9.s:21     .text.main:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccEFASj9.s:27     .text.main:00000000 main
+C:\Users\user\AppData\Local\Temp\ccEFASj9.s:535    .text.main:00000274 $d
 
 UNDEFINED SYMBOLS
 GPIO_init

@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdlib.h>
 
 #define RCC         0x40023800UL
 #define AHB1ENR     0x30UL

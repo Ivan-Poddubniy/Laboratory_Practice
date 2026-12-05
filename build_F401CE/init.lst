@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\user\AppData\Local\Temp\cclOomjC.s 			page 1
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccgxdedh.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\user\AppData\Local\Temp\cclOomjC.s 			page 1
   23:Core/Src/init.c ****     // Настраиваем  STM32F429ZI
   24:Core/Src/init.c ****     BIT_SET(RCC+AHB1ENR,RCC_GPIO_A_EN+RCC_GPIO_B_EN);               // Активируем так�
   34              		.loc 1 24 5 view .LVU1
-ARM GAS  C:\Users\user\AppData\Local\Temp\cclOomjC.s 			page 2
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccgxdedh.s 			page 2
 
 
   35 0000 0E4A     		ldr	r2, .L2
@@ -111,13 +111,13 @@ ARM GAS  C:\Users\user\AppData\Local\Temp\cclOomjC.s 			page 1
   72              	.Letext0:
   73              		.file 2 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
   74              		.file 3 "D:/For Work/Tools/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
-ARM GAS  C:\Users\user\AppData\Local\Temp\cclOomjC.s 			page 3
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccgxdedh.s 			page 3
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 init.c
-C:\Users\user\AppData\Local\Temp\cclOomjC.s:21     .text.GPIO_init:00000000 $t
-C:\Users\user\AppData\Local\Temp\cclOomjC.s:27     .text.GPIO_init:00000000 GPIO_init
-C:\Users\user\AppData\Local\Temp\cclOomjC.s:66     .text.GPIO_init:0000003c $d
+C:\Users\user\AppData\Local\Temp\ccgxdedh.s:21     .text.GPIO_init:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccgxdedh.s:27     .text.GPIO_init:00000000 GPIO_init
+C:\Users\user\AppData\Local\Temp\ccgxdedh.s:66     .text.GPIO_init:0000003c $d
 
 NO UNDEFINED SYMBOLS
