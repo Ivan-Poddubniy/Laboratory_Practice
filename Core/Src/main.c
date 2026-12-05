@@ -24,20 +24,39 @@ int main(void){
     uint8_t light_amount=0;         // Количество включенных диодов
     uint8_t is_reverse=0;           // Инвертированы ли функции кнопок 1 и 2
 
+    uint8_t BUT1_triggered=0;
+    uint8_t BUT2_triggered=0;
+    uint8_t BUT3_triggered=0;
+    
     while(1){
         uint8_t light_up_mode=0;    // режим: включаем (1)/выключаем (2) диоды или ничего не делаем (0)
 
-        if(BIT_READ(GPIOA->IDR,BUT3)){          //Проверка сигнала на GPIO_A IDR 7 - Меняет местами функционал кнопок 1 и 2
+        if(BIT_READ(GPIOA->IDR,BUT3) && !BUT3_triggered){          //Проверка сигнала на GPIO_A IDR 7 - Меняет местами функционал кнопок 1 и 2
             if(is_reverse) is_reverse=0;
             else is_reverse=1;
+
+            BUT3_triggered=1;
         }
-        else if(BIT_READ(GPIOA->IDR,BUT1)){     //Проверка сигнала на GPIO_A IDR 5 - Включает светодиоды поочередно
+        else if(!BIT_READ(GPIOA->IDR,BUT3) && BUT3_triggered){
+            BUT3_triggered=0;
+        }
+        else if(BIT_READ(GPIOA->IDR,BUT1) && !BUT1_triggered){     //Проверка сигнала на GPIO_A IDR 5 - Включает светодиоды поочередно
             if(is_reverse) light_up_mode=2;
             else light_up_mode=1;
+
+            BUT1_triggered=1;
         }
-        else if(BIT_READ(GPIOA->IDR,BUT2)){     //Проверка сигнала на GPIO_A IDR 6 - Выключает светодиоды в обратном порядке
+        else if(!BIT_READ(GPIOA->IDR,BUT1) && BUT1_triggered){
+            BUT1_triggered=0;
+        }
+        else if(BIT_READ(GPIOA->IDR,BUT2) && !BUT2_triggered){     //Проверка сигнала на GPIO_A IDR 6 - Выключает светодиоды в обратном порядке
             if(is_reverse) light_up_mode=1;
             else light_up_mode=2;
+
+            BUT2_triggered=1;
+        }
+        else if(!BIT_READ(GPIOA->IDR,BUT2) && BUT2_triggered){
+            BUT2_triggered=0;
         }
 
         if (light_up_mode>>1 & light_amount>0) light_amount--;
